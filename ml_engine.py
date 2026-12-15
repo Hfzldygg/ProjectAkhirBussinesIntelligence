@@ -8,6 +8,7 @@ dan ekspor CSV diselaraskan dengan BI_MLR_Harga_Rumah_Jabodetabek.ipynb.
 from __future__ import annotations
 
 import os
+import tempfile
 import warnings
 import numpy as np
 import pandas as pd
@@ -25,7 +26,10 @@ warnings.filterwarnings("ignore")
 RANDOM_STATE = 42
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(BASE_DIR, "jabodetabek_house_price.csv")
-OUT_DIR = os.path.join(BASE_DIR, "output")
+if os.environ.get("VERCEL") or not os.access(BASE_DIR, os.W_OK):
+    OUT_DIR = os.path.join(tempfile.gettempdir(), "output")
+else:
+    OUT_DIR = os.path.join(BASE_DIR, "output")
 
 NUM_KOLOM = [
     "price_in_rp", "land_size_m2", "building_size_m2", "bedrooms", "bathrooms",
